@@ -20,20 +20,20 @@ export default defineAppConfig({
       {
         pagePath: 'pages/index/index',
         text: '今日',
-        iconPath: 'assets/tabbar/today.svg',
-        selectedIconPath: 'assets/tabbar/today-active.svg'
+        iconPath: 'assets/tabbar/today.png',
+        selectedIconPath: 'assets/tabbar/today-active.png'
       },
       {
         pagePath: 'pages/stats/index',
         text: '统计',
-        iconPath: 'assets/tabbar/stats.svg',
-        selectedIconPath: 'assets/tabbar/stats-active.svg'
+        iconPath: 'assets/tabbar/stats.png',
+        selectedIconPath: 'assets/tabbar/stats-active.png'
       },
       {
         pagePath: 'pages/me/index',
         text: '我的',
-        iconPath: 'assets/tabbar/me.svg',
-        selectedIconPath: 'assets/tabbar/me-active.svg'
+        iconPath: 'assets/tabbar/me.png',
+        selectedIconPath: 'assets/tabbar/me-active.png'
       }
     ]
   }
