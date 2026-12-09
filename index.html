@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#F7F8FA" />
+<title>每日清单</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="stage">
+  <div class="device" id="device">
+    <div class="screen" id="screen">
+      <div class="sync-line" id="syncLine"></div>
+      <div class="offline-bar" id="offlineBar">当前网络不佳，数据将在联网后同步</div>
+
+      <!-- ================= 今日 ================= -->
+      <section class="page" id="pageToday">
+        <header class="date-header" id="dateHeader">
+          <div class="date-row">
+            <button class="ghost-btn" id="prevDay" aria-label="前一天">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="date-main">
+              <div class="date-title" id="dateTitle">12月7日 周日</div>
+              <div class="date-sub" id="dateSub">今天</div>
+            </div>
+            <button class="ghost-btn" id="nextDay" aria-label="后一天">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+          <div class="back-today-row" id="backTodayRow" hidden>
+            <button class="pill" id="backToday">回到今天</button>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <div class="overview" id="overviewCard">
+            <div class="ov-col">
+              <div class="ov-num"><span id="todoDone">0</span><span class="ov-slash">/</span><span class="ov-total" id="todoTotal">0</span></div>
+              <div class="ov-row"><span class="ov-label">待办</span><span class="ov-pct" id="todoPct">0%</span></div>
+              <div class="bar"><i id="todoBar" class="fill-primary"></i></div>
+            </div>
+            <div class="ov-divider"></div>
+            <div class="ov-col">
+              <div class="ov-num"><span id="habitDone">0</span><span class="ov-slash">/</span><span class="ov-total" id="habitTotal">0</span></div>
+              <div class="ov-row"><span class="ov-label">打卡</span><span class="ov-pct" id="habitPct">0%</span></div>
+              <div class="bar"><i id="habitBar" class="fill-success"></i></div>
+            </div>
+            <div class="ov-tip" id="overviewTip">今天还没有安排，点 + 添加吧</div>
+          </div>
+
+          <div class="remind-banner" id="remindBanner">
+            <span>开启提醒，不再错过</span>
+            <button id="remindBannerBtn">去开启</button>
+          </div>
+
+          <section class="section">
+            <div class="section-head">
+              <h2 id="todoSectionTitle">今日待办</h2>
+              <button class="add-btn" id="addTodo" aria-label="新建待办">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+            <div class="card" id="todoCard"></div>
+            <div class="empty" id="todoEmpty" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
+              <div class="empty-title">今天还没有安排</div>
+              <div class="empty-sub">点右下角 + 添加第一件事</div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-head">
+              <h2>习惯打卡</h2>
+              <button class="add-btn" id="addHabit" aria-label="新建习惯">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </button>
+            </div>
+            <div class="card" id="habitCard"></div>
+            <div class="empty" id="habitEmpty" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12 11 15 16 9"/></svg>
+              <div class="empty-title">还没有习惯</div>
+              <div class="empty-sub">添加一个想坚持的小事</div>
+            </div>
+          </section>
+
+          <div class="today-foot" id="todayFoot">今日清单 · 本地存储</div>
+        </div>
+      </section>
+
+      <!-- ================= 统计 ================= -->
+      <section class="page" id="pageStats" hidden>
+        <div class="page-head">
+          <h1>统计</h1>
+          <p>看看你的坚持</p>
+        </div>
+        <div class="page-body">
+          <div class="rate-grid">
+            <div class="rate-card">
+              <div class="rate-title">本周完成率</div>
+              <div class="ring" id="weekRing"></div>
+              <div class="delta" id="weekDelta">—</div>
+              <div class="rate-sub" id="weekSub">0/0 项</div>
+            </div>
+            <div class="rate-card">
+              <div class="rate-title">本月完成率</div>
+              <div class="ring" id="monthRing"></div>
+              <div class="delta" id="monthDelta">—</div>
+              <div class="rate-sub" id="monthSub">0/0 项</div>
+            </div>
+          </div>
+
+          <section class="section">
+            <div class="section-head">
+              <h2>打卡日历</h2>
+              <div class="month-nav">
+                <button id="prevMonth" aria-label="上个月">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <span id="monthLabel">2026年12月</span>
+                <button id="nextMonth" aria-label="下个月">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="filter-chips" id="habitFilter"></div>
+            <div class="card cal-card">
+              <div class="cal-week">
+                <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+              </div>
+              <div class="cal-grid" id="calGrid"></div>
+              <div class="cal-legend">
+                <span><i class="dot heat-0"></i>未打卡</span>
+                <span><i class="dot heat-1"></i>部分</span>
+                <span><i class="dot heat-2"></i>全部</span>
+              </div>
+            </div>
+            <div class="day-detail" id="dayDetail"></div>
+          </section>
+
+          <section class="section">
+            <div class="section-head"><h2>习惯连续天数</h2></div>
+            <div class="card" id="streakList"></div>
+            <div class="empty" id="streakEmpty" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+              <div class="empty-title">暂无打卡记录</div>
+              <div class="empty-sub">去打卡吧</div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ================= 我的 ================= -->
+      <section class="page" id="pageMe" hidden>
+        <div class="page-head">
+          <h1>我的</h1>
+          <p>轻量记录，慢慢变好</p>
+        </div>
+        <div class="page-body">
+          <div class="group">
+            <div class="group-title">使用</div>
+            <div class="card list-card">
+              <div class="me-row" id="remindRow" role="button" tabindex="0">
+                <span class="me-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+                </span>
+                <span class="me-label">提醒设置</span>
+                <span class="me-value" id="remindValue">已关闭</span>
+                <span class="switch" id="remindSwitch"><i></i></span>
+              </div>
+              <div class="me-row" id="remindTimeRow" role="button" tabindex="0">
+                <span class="me-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+                </span>
+                <span class="me-label">提醒时间</span>
+                <span class="me-value" id="remindTimeValue">21:00</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+              <div class="me-row" id="previewRemind" role="button" tabindex="0">
+                <span class="me-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H7l-3 3z"/><path d="M8 9h8"/><path d="M8 12h5"/></svg>
+                </span>
+                <span class="me-label">预览今日提醒</span>
+                <span class="me-value">查看</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+              <div class="me-row static">
+                <span class="me-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                </span>
+                <span class="me-label">习惯数量</span>
+                <span class="me-value" id="habitCountValue">0 / 10</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">数据</div>
+            <div class="card list-card">
+              <div class="me-row danger" id="clearData" role="button" tabindex="0">
+                <span class="me-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 15h10l1-15"/></svg>
+                </span>
+                <span class="me-label">清空全部数据</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">其他</div>
+            <div class="card list-card">
+              <div class="me-row" id="feedbackRow" role="button" tabindex="0">
+                <span class="me-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+                </span>
+                <span class="me-label">意见反馈</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+              <div class="me-row" id="aboutRow" role="button" tabindex="0">
+                <span class="me-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </span>
+                <span class="me-label">关于每日清单</span>
+                <span class="me-value">v1.0.0</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+              <div class="me-row" id="privacyRow" role="button" tabindex="0">
+                <span class="me-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </span>
+                <span class="me-label">隐私政策</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+              <div class="me-row" id="agreementRow" role="button" tabindex="0">
+                <span class="me-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+                </span>
+                <span class="me-label">用户协议</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="me-foot">每日清单 · 数据保存在本机</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= TabBar ================= -->
+    <button class="fab" id="fab" aria-label="新建待办">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <nav class="tabbar" id="tabbar">
+      <button class="tab active" data-tab="today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+        <span>今日</span>
+      </button>
+      <button class="tab" data-tab="stats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="0.5"/><rect x="12.5" y="9" width="3" height="9" rx="0.5"/><rect x="18" y="5" width="3" height="13" rx="0.5"/></svg>
+        <span>统计</span>
+      </button>
+      <button class="tab" data-tab="me">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        <span>我的</span>
+      </button>
+    </nav>
+
+    <!-- ================= 遮罩 / 弹层 / 弹窗 ================= -->
+    <div class="mask" id="mask"></div>
+
+    <div class="sheet" id="todoSheet" aria-hidden="true">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <button class="sheet-cancel" id="todoCancel">取消</button>
+          <h2 class="sheet-title" id="todoSheetTitle">新建待办</h2>
+          <button class="sheet-save" id="todoSave" disabled>保存</button>
+        </div>
+        <div class="sheet-body">
+          <div class="form-row title-row">
+            <span class="form-label">事项</span>
+            <input id="todoTitleInput" type="text" maxlength="50" placeholder="输入待办事项…" autocomplete="off" />
+          </div>
+          <div class="form-row">
+            <span class="form-label">日期</span>
+            <input class="form-control right" id="todoDateInput" type="date" />
+          </div>
+          <div class="form-row">
+            <span class="form-label">时间</span>
+            <input class="form-control right" id="todoTimeInput" type="time" />
+            <button class="mini-link" id="todoTimeClear">清除</button>
+          </div>
+          <div class="form-row">
+            <span class="form-label">重复</span>
+            <div class="chip-group inline" id="repeatTypeChips"></div>
+          </div>
+          <div class="form-row" id="repeatWeeklyRow" hidden>
+            <span class="form-label">星期</span>
+            <div class="weekday-chips" id="repeatWeekdays"></div>
+          </div>
+          <div class="form-row" id="repeatMonthlyRow" hidden>
+            <span class="form-label">每月</span>
+            <select class="form-control right" id="repeatDayOfMonth"></select>
+            <span class="form-unit">日</span>
+          </div>
+          <div class="form-row">
+            <span class="form-label">优先级</span>
+            <div class="pri-opts" id="priorityOpts">
+              <button class="pri-opt" data-pri="high"><i class="dot"></i>高</button>
+              <button class="pri-opt" data-pri="medium"><i class="dot"></i>中</button>
+              <button class="pri-opt" data-pri="low"><i class="dot"></i>低</button>
+            </div>
+          </div>
+          <div class="form-row note-row">
+            <span class="form-label">备注</span>
+            <textarea id="todoNoteInput" maxlength="200" placeholder="补充说明（选填）" rows="2"></textarea>
+          </div>
+          <div class="char-count"><span id="noteCount">0</span>/200</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet" id="habitSheet" aria-hidden="true">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <button class="sheet-cancel" id="habitCancel">取消</button>
+          <h2 class="sheet-title" id="habitSheetTitle">新建习惯</h2>
+          <button class="sheet-save" id="habitSave" disabled>保存</button>
+        </div>
+        <div class="sheet-body">
+          <div class="form-row title-row">
+            <span class="form-label">名称</span>
+            <input id="habitNameInput" type="text" maxlength="20" placeholder="如：阅读 30 分钟" autocomplete="off" />
+          </div>
+          <div class="form-row">
+            <span class="form-label">频率</span>
+            <div class="chip-group inline" id="freqChips">
+              <button class="chip" data-freq="daily">每天</button>
+              <button class="chip" data-freq="weekly">每周指定</button>
+            </div>
+          </div>
+          <div class="form-row" id="freqWeeklyRow" hidden>
+            <span class="form-label">星期</span>
+            <div class="weekday-chips" id="habitWeekdays"></div>
+          </div>
+          <div class="form-row">
+            <span class="form-label">开始日期</span>
+            <input class="form-control right" id="habitStartInput" type="date" />
+          </div>
+          <div class="form-section">
+            <div class="form-section-title">选择图标</div>
+            <div class="icon-grid" id="iconGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet" id="actionSheet" aria-hidden="true">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="action-title" id="actionTitle">事项操作</div>
+        <div class="action-list">
+          <button class="action-item" data-act="edit">编辑</button>
+          <button class="action-item" data-act="postpone" id="actionPostpone">顺延到明天</button>
+          <button class="action-item danger" data-act="delete">删除</button>
+        </div>
+        <button class="action-cancel" id="actionCancel">取消</button>
+      </div>
+    </div>
+
+    <div class="sheet" id="timeSheet" aria-hidden="true">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <span></span>
+          <h2 class="sheet-title">提醒时间</h2>
+          <button class="sheet-cancel" id="timeCancel">取消</button>
+        </div>
+        <div class="sheet-body time-list" id="timeList"></div>
+      </div>
+    </div>
+
+    <div class="dialog-mask" id="dialogMask">
+      <div class="dialog" id="dialog" role="dialog" aria-modal="true">
+        <div class="dialog-body">
+          <div class="dialog-title" id="dialogTitle"></div>
+          <div class="dialog-msg" id="dialogMsg"></div>
+        </div>
+        <div class="dialog-btns" id="dialogBtns"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"><span id="toastText"></span><button id="toastAction" hidden>撤销</button></div>
+    <div class="celebrate" id="celebrate"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

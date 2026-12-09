@@ -1,0 +1,21 @@
+@use '@/styles/variables.scss' as *;
+
+.icon {
+  flex: none;
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22rpx;
+  font-size: 30rpx;
+  line-height: 1;
+  font-weight: $font-weight-semibold;
+}
+
+.large {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 24rpx;
+  font-size: 32rpx;
+}

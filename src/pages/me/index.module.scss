@@ -1,0 +1,230 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  color: $color-text-primary;
+  background: $color-bg-page;
+}
+
+.pageHeader {
+  padding: 28rpx 32rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.pageTitle {
+  font-size: 52rpx;
+  line-height: 68rpx;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 1rpx;
+}
+
+.pageSubtitle {
+  margin-top: 4rpx;
+  color: $color-text-tertiary;
+  font-size: 25rpx;
+  line-height: 36rpx;
+}
+
+.pageBody { padding: 8rpx 32rpx 64rpx; }
+
+.profileCard {
+  padding: 30rpx 26rpx;
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  border-radius: $radius-lg;
+  background: linear-gradient(135deg, #ffffff 0%, #f5f7ff 100%);
+  box-shadow: 0 2rpx 8rpx rgba(31, 35, 41, 0.04);
+}
+
+.profileIcon {
+  flex: none;
+  width: 92rpx;
+  height: 92rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28rpx;
+  color: $color-text-white;
+  background: $color-primary;
+  box-shadow: 0 8rpx 20rpx rgba(71, 114, 250, 0.22);
+  font-size: 40rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.profileContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.profileName {
+  font-size: 34rpx;
+  line-height: 46rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.profileSub {
+  margin-top: 4rpx;
+  color: $color-text-tertiary;
+  font-size: 23rpx;
+}
+
+.localBadge {
+  flex: none;
+  padding: 8rpx 14rpx;
+  border-radius: $radius-round;
+  color: $color-primary;
+  background: $color-primary-light;
+  font-size: 20rpx;
+}
+
+.groupTitle {
+  display: block;
+  margin: 36rpx 0 14rpx 4rpx;
+  color: $color-text-tertiary;
+  font-size: 24rpx;
+  line-height: 34rpx;
+}
+
+.card {
+  overflow: hidden;
+  padding: 0 26rpx;
+  border-radius: $radius-lg;
+  background: $color-bg-card;
+  box-shadow: 0 2rpx 8rpx rgba(31, 35, 41, 0.04);
+}
+
+.meRow {
+  min-height: 116rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+
+  &:not(:last-child) { border-bottom: 2rpx solid $color-divider; }
+
+  &:active { background: rgba(242, 243, 245, 0.65); }
+}
+
+.rowIcon {
+  flex: none;
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16rpx;
+  font-size: 23rpx;
+  font-weight: $font-weight-medium;
+}
+
+.blueIcon { color: $color-primary; background: $color-primary-light; }
+.orangeIcon { color: #dc8200; background: #fff4e2; }
+.greenIcon { color: #239d4c; background: #eaf8ef; }
+.purpleIcon { color: #8155c5; background: #f2edfb; }
+.redIcon { color: $color-error; background: #fff0ef; }
+.grayIcon { color: $color-text-secondary; background: $color-bg-hover; }
+
+.rowContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rowTitle {
+  color: $color-text-primary;
+  font-size: 29rpx;
+  line-height: 42rpx;
+}
+
+.rowDescription {
+  margin-top: 2rpx;
+  color: $color-text-tertiary;
+  font-size: 21rpx;
+  line-height: 30rpx;
+}
+
+.rowValue {
+  flex: none;
+  color: $color-text-tertiary;
+  font-size: 25rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.chevron {
+  flex: none;
+  margin-left: 4rpx;
+  color: $color-text-disabled;
+  font-family: Arial, sans-serif;
+  font-size: 42rpx;
+  line-height: 1;
+}
+
+.dangerText { color: $color-error; }
+
+.footer {
+  padding: 48rpx 0 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  color: $color-text-disabled;
+  font-size: 21rpx;
+  line-height: 30rpx;
+}
+
+.timeList { max-height: 60vh; }
+
+.timeItem {
+  height: 96rpx;
+  padding: 0 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2rpx solid $color-divider;
+  border-radius: $radius-sm;
+  color: $color-text-primary;
+  font-size: 30rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeSelected {
+  color: $color-primary;
+  background: $color-primary-light;
+  font-weight: $font-weight-medium;
+}
+
+.timeCheck { font-size: 32rpx; }
+
+.feedbackBody { padding: 30rpx 0 10rpx; }
+
+.feedbackLabel {
+  display: block;
+  margin-bottom: 20rpx;
+  color: $color-text-secondary;
+  font-size: 27rpx;
+  line-height: 40rpx;
+}
+
+.feedbackInput {
+  width: 100%;
+  height: 260rpx;
+  padding: 24rpx;
+  border: 2rpx solid $color-divider;
+  border-radius: $radius-md;
+  color: $color-text-primary;
+  background: $color-bg-page;
+  font-size: 28rpx;
+  line-height: 42rpx;
+}
+
+.feedbackCount {
+  display: block;
+  margin-top: 12rpx;
+  text-align: right;
+  color: $color-text-tertiary;
+  font-size: 22rpx;
+}

@@ -1,0 +1,96 @@
+@use '@/styles/variables.scss' as *;
+
+.overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(0, 0, 0, 0.45);
+  animation: fadeIn 0.2s ease both;
+}
+
+.panel {
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: $color-bg-card;
+  border-radius: 28rpx 28rpx 0 0;
+  animation: slideUp 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.handle {
+  flex: none;
+  width: 72rpx;
+  height: 8rpx;
+  margin: 16rpx auto 4rpx;
+  border-radius: $radius-round;
+  background: $color-border;
+}
+
+.header {
+  flex: none;
+  height: 104rpx;
+  padding: 0 28rpx;
+  display: grid;
+  grid-template-columns: 120rpx 1fr 120rpx;
+  align-items: center;
+  border-bottom: 2rpx solid $color-divider;
+}
+
+.title {
+  text-align: center;
+  font-size: 34rpx;
+  line-height: 44rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.cancel,
+.save {
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+}
+
+.cancel {
+  color: $color-text-secondary;
+}
+
+.save {
+  justify-content: flex-end;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.saveDisabled {
+  color: $color-text-disabled;
+}
+
+.headerSpace {
+  height: 72rpx;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+}
+
+.safeBottom {
+  height: calc(32rpx + env(safe-area-inset-bottom));
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
